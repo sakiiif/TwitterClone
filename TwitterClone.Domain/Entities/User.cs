@@ -6,6 +6,10 @@ namespace TwitterClone.Domain.Entities
 {
     public class User : BaseEntity, IFollowable, INotifiable
     {
+        public User() : base(Guid.NewGuid()) // constructor
+        {
+
+        }
         private string _firstName;
         private string _lasttName;
         private string _email;
@@ -14,10 +18,6 @@ namespace TwitterClone.Domain.Entities
         private List<Guid> _following = new List<Guid>();
         private List<Notification> _unreadNotifications = new List<Notification>();
 
-        public User() : base() // constructor
-        {
-
-        }
 
         // properties
 
@@ -46,6 +46,7 @@ namespace TwitterClone.Domain.Entities
             get { return _passwordHash; }
             set { _passwordHash = value; }
         }
+        public List<UserRole> UserRoles { get; set; } = new List<UserRole>();
 
         // interface contracts
 

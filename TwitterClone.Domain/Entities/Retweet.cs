@@ -10,7 +10,7 @@ namespace TwitterClone.Domain.Entities
         private Guid _userId;
         private string? _comment; // for sharing with a caption
 
-        public Retweet( ) : base() // constructor
+        public Retweet( ) : base(Guid.NewGuid()) // constructor
         { 
  
         }

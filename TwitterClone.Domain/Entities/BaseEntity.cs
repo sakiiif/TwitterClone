@@ -12,9 +12,9 @@ namespace TwitterClone.Domain.Entities
         public Guid CreatedBy { get; private set; } // done by admins probably
         public Guid? ModifiedBy { get; private set; } // private set gives much readability & improve abstraction too maybe
 
-        public BaseEntity () // constructor
+        public BaseEntity (Guid id) // constructor
         {
-            Id = Guid.NewGuid ();
+            Id = id;
             CreatedAt = DateTime.UtcNow;
         }
 

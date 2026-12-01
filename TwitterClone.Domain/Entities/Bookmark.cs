@@ -9,7 +9,7 @@ namespace TwitterClone.Domain.Entities
         private Guid _tweetId;
         private Guid _userId;
 
-        public Bookmark () : base() // constructor
+        public Bookmark () : base(Guid.NewGuid()) // constructor
         {
 
         }

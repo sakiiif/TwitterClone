@@ -12,7 +12,7 @@ namespace TwitterClone.Domain.Entities
         private bool _isRead;
         private DateTime _sentAt; // is it actually required? cause already "CreatedAt" available in BaseEntity
 
-        public Message( ) : base() // constructor
+        public Message( ) : base(Guid.NewGuid()) // constructor
         {
 
         }

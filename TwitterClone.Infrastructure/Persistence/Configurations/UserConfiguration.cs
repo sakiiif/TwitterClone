@@ -23,6 +23,9 @@ namespace TwitterClone.Infrastructure.Persistence.Configurations
             builder.Property(u => u.PhoneNumber).HasMaxLength(20);
             builder.Property(u => u.PasswordHash).IsRequired();
 
+            builder.HasMany(u => u.UserRoles).WithOne(ur => ur.User)
+                .HasForeignKey(u => u.UserId); //is it required actually as is already setted in the userRole config
+
             // creating 'index' on email and making it unique
             builder.HasIndex(u => u.Email).IsUnique();
         }
