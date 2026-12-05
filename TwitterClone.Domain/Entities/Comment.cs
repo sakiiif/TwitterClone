@@ -12,14 +12,14 @@ namespace TwitterClone.Domain.Entities
 
         private static int _maxContentLength = 100;
 
-        public Comment(Guid userId, Guid tweetId, string msg) : base() // constructor
+        public Comment(Guid userId, Guid tweetId, string msg) : base(Guid.NewGuid()) // constructor
         {
             _userId = userId;
             _tweetId = tweetId;
             _content = msg;
         }
 
-        private Comment() : base() // for EF Core
+        private Comment() : base(Guid.NewGuid()) // for EF Core
         {
         }
 

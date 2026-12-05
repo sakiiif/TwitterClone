@@ -9,7 +9,7 @@ namespace TwitterClone.Domain.Entities
         private Guid _followerId;
         private Guid _followingId;
 
-        public Follow ( ) : base() // constructor
+        public Follow ( ) : base(Guid.NewGuid()) // constructor
         {
  
         }

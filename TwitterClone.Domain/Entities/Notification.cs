@@ -11,13 +11,13 @@ namespace TwitterClone.Domain.Entities
         private string _message;
         private bool _isRead;
 
-        protected Notification (string type) : base() // constructor
+        protected Notification (string type) : base(Guid.NewGuid()) // constructor
         {
             _type = type;
             _isRead = false;
         }
 
-        protected Notification() : base() // for EF Core
+        protected Notification() : base(Guid.NewGuid()) // for EF Core
         {
 
         }

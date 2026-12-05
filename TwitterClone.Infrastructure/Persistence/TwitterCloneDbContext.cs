@@ -19,6 +19,12 @@ namespace TwitterClone.Infrastructure.Persistence
         public DbSet<Notification> Notifications => Set<Notification>();
         public DbSet<Retweet> Retweets => Set<Retweet>();
 
+        // for roles and permissions
+        public DbSet<Role> Roles { get; set; }
+        public DbSet<Permission> Permissions { get; set; }
+        public DbSet<UserRole> UserRoles { get; set; }
+        public DbSet<RolePermission> RolePermissions { get; set; }
+
         protected override void OnModelCreating(ModelBuilder modelBuilder) // runs/called on migration
         {
             base.OnModelCreating(modelBuilder);

@@ -66,5 +66,17 @@ namespace TwitterClone.Infrastructure.Repositories
             _context.SaveChanges();
             return user;
         }
+        public void AddUserRole(UserRole userRole)
+        {
+            _context.UserRoles.Add(userRole);
+            _context.SaveChanges();
+        }
+
+        public void RemoveUserRole(UserRole userRole)
+        {
+            _context.UserRoles.Remove(userRole);
+            _context.SaveChanges();
+        }
+
     }
 }
