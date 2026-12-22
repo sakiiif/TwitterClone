@@ -46,6 +46,11 @@ namespace TwitterClone.Domain.Entities
             get { return _passwordHash; }
             set { _passwordHash = value; }
         }
+        public string Username { get; set; } = string.Empty;
+        public string Bio { get; set; } = string.Empty;
+        public string? AvatarUrl { get; set; } = string.Empty;
+
+        // navigation properties (for database relationships)
         public List<UserRole> UserRoles { get; set; } = new List<UserRole>();
 
         // interface contracts
