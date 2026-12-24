@@ -22,6 +22,7 @@ namespace TwitterClone.Infrastructure.Persistence.SeedData
         public static readonly Guid AdminRoleId = new Guid("01ac9372-5b27-44ab-ade9-5ca2fbfc27fb");
         public static readonly Guid ModeratorRoleId = new Guid("ee1dbff5-d40c-42c2-af43-69d9ae4b4fba");
         public static readonly Guid UserRoleId = new Guid("93ae645f-3ab3-40c5-b070-260e1d9d42c0");
+        public static readonly Guid SuperAdminRoleId = new Guid("0c714c45-7dc6-4472-a4e7-9febe5a9666b");
 
         // Permissions
         public static readonly Guid UsersReadPermissionId = new Guid("4dd45eab-bc59-4912-882d-cf075f6e71de");
@@ -35,6 +36,7 @@ namespace TwitterClone.Infrastructure.Persistence.SeedData
                 new { Id = AdminRoleId, Name = RoleNames.Admin, CreatedAt = SeedCreatedAt, CreatedBy = Guid.Empty },
                 new { Id = ModeratorRoleId, Name = RoleNames.Moderator, CreatedAt = SeedCreatedAt, CreatedBy = Guid.Empty },
                 new { Id = UserRoleId, Name = RoleNames.User, CreatedAt = SeedCreatedAt, CreatedBy = Guid.Empty },
+                new { Id = SuperAdminRoleId, Name = RoleNames.SuperAdmin, CreatedAt = SeedCreatedAt, CreatedBy = Guid.Empty },
             };
         }
         public static object[] Permissions()
