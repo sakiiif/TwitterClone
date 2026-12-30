@@ -370,6 +370,13 @@ namespace TwitterClone.Infrastructure.Persistence.Migrations
                             CreatedAt = new DateTime(2026, 12, 3, 0, 0, 0, 0, DateTimeKind.Utc),
                             CreatedBy = new Guid("00000000-0000-0000-0000-000000000000"),
                             Name = "User"
+                        },
+                        new
+                        {
+                            Id = new Guid("0c714c45-7dc6-4472-a4e7-9febe5a9666b"),
+                            CreatedAt = new DateTime(2026, 12, 3, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = new Guid("00000000-0000-0000-0000-000000000000"),
+                            Name = "SuperAdmin"
                         });
                 });
 

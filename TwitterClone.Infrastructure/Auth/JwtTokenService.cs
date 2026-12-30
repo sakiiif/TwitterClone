@@ -6,6 +6,7 @@ using System.Security.Claims;
 using System.Text;
 using TwitterClone.Application.Dtos.User;
 using TwitterClone.Application.Interfaces;
+using TwitterClone.Domain.Constants;
 
 namespace TwitterClone.Infrastructure.Auth
 {
@@ -28,6 +29,16 @@ namespace TwitterClone.Infrastructure.Auth
 
                 // add other claims as needed, e.g. roles, etc.
             };
+
+            foreach (var role in user.Roles)
+            {
+                claims.Add(new Claim(RoleNames.ClaimType, role));
+            }
+
+            foreach (var permission in user.Permissions)
+            {
+                claims.Add(new Claim(PermissionNames.ClaimType, permission));
+            }
 
             var expiryTime = DateTime.UtcNow.AddMinutes(_jwtSettings.ExpiryTimeInMinutes);
 
