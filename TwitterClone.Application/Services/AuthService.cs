@@ -24,7 +24,7 @@ namespace TwitterClone.Application.Services
         {
             var user = _userRepository.GetUserByEmail(loginDto.Email);
 
-            if(user == null) // email not found in database
+            if(user is null) // email not found in database
             {
                 return null;
             }
