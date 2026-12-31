@@ -1,8 +1,12 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.ComponentModel.DataAnnotations;
+using TwitterClone.API.Attributes;
+using TwitterClone.API.Extensions;
+using TwitterClone.Application.Dtos.Role;
 using TwitterClone.Application.Dtos.User;
 using TwitterClone.Application.Interfaces;
+using TwitterClone.Domain.Constants;
 using TwitterClone.Domain.Entities;
 
 namespace TwitterClone.API.Controllers
@@ -84,21 +88,21 @@ namespace TwitterClone.API.Controllers
         [HttpPut("{id}")]
         [ProducesResponseType(typeof(UserDto), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status403Forbidden)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public IActionResult UpdateUser([FromRoute] Guid id, [FromBody] UpdateUserDto updateUserDto)
         {
-            var user = _userService.UpdateUser(id, updateUserDto);
-            if(user == null)
-            {
-                return NotFound();
-            }
-            
-            return Ok(user);
+            if (id != User.GetUserId()) return Forbid();
+
+            return UpdateMe(updateUserDto);
+
         }
 
         // DELETE /api/Users/{id}
         [HttpDelete("{id}")]
+        [HasPermission(PermissionNames.UsersDelete)]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status403Forbidden)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public IActionResult DeleteUser([FromRoute] Guid id)
         {
@@ -111,5 +115,52 @@ namespace TwitterClone.API.Controllers
             return NoContent();
 
         }
+
+        // GET /api/users/me
+        [HttpGet("me")]
+        [ProducesResponseType(typeof(UserDto), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public IActionResult GetMe()
+        {
+            var user = _userService.GetUserById(User.GetUserId()); // User is a ClaimsPrincipal, and GetUserId() is an extension method to get the user id from the claims.
+            return user is null ? NotFound() : Ok(user);
+        }
+
+        // PUT /api/users/me
+        [HttpPut("me")]
+        [ProducesResponseType(typeof(UserDto), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public IActionResult UpdateMe([FromBody] UpdateUserDto updateUserDto)
+        {
+            var user = _userService.UpdateUser(User.GetUserId(), updateUserDto);
+            return user is null ? NotFound() : Ok(user);
+        }
+
+        // PUT /api/users/{id}/roles   body: { "roles": ["Moderator"] }
+        [HttpPut("{id}/roles")]
+        [HasPermission(PermissionNames.RolesManage)]
+        [ProducesResponseType(typeof(UserDto), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public IActionResult SetRoles([FromRoute] Guid id, [FromBody] SetUserRolesDto setUserRolesDto)
+        {
+            var result = _userService.SetRoles(
+                User.GetUserId(),
+                User.IsInRole(RoleNames.SuperAdmin),
+                id,
+                setUserRolesDto.Roles
+            );
+
+            return result.Status switch
+            {
+                SetRolesStatus.Ok => Ok(result.User),
+                SetRolesStatus.NotFound => NotFound(),
+                SetRolesStatus.InvalidRole => BadRequest(new { field = "roles", message = result.Error }),
+                _ => StatusCode(StatusCodes.Status403Forbidden, new { field = "roles", message = result.Error }),
+            };
+        }
+
     }
 }

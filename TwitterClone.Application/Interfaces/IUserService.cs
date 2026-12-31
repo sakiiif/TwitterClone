@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using TwitterClone.Application.Dtos.Role;
 using TwitterClone.Application.Dtos.User;
 
 namespace TwitterClone.Application.Interfaces
@@ -13,5 +14,6 @@ namespace TwitterClone.Application.Interfaces
         UserDto? UpdateUserPhoneNumber(Guid id, string phoneNumber);
         bool DeleteUser(Guid id);
         List<UserDto> GetUsers();
+        SetRolesResult SetRoles(Guid actorId, bool actorIsSuperAdmin, Guid userId, List<string> roleNames);
     }
 }
