@@ -16,6 +16,10 @@ namespace TwitterClone.Domain.Entities
             _Content = content;
             _userId = userId;
         }
+        public Tweet(string content) : base(Guid.NewGuid()) // constructor
+        {
+            _Content = content;
+        }
 
         private Tweet() : base(Guid.NewGuid()) // for EF Core
         {
